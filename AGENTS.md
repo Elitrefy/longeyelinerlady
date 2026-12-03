@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Entry rules (accepted name, candle hold duration, unlock flag) live in `src/lib/birthday.ts`; routes import them. Why: one tested place for the rules.
+- Pages after the name screen check `isUnlocked()` in an effect and redirect to `/`. Why: the gate is client-side session state, not accounts.
+- Never put the accepted name in page titles or meta tags. Why: it would give the answer away.
