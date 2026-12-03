@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { candleBlownOut, HOLD_MS, holdProgress, isCorrectName } from "@/lib/birthday";
+import { candleBlownOut, HOLD_MS, holdProgress, isBlowing, isCorrectName } from "@/lib/birthday";
 
 describe("name check", () => {
   it("accepts Gaagi in any letter case", () => {
@@ -35,5 +35,21 @@ describe("blowing out the candle", () => {
 
   it("goes out after a 5 second hold with a real blow", () => {
     expect(candleBlownOut(5000, 1500)).toBe(true);
+  });
+});
+
+describe("hearing a blow", () => {
+  it("hears a gentle blow in a quiet room, no shouting needed", () => {
+    expect(isBlowing(0.02, 0.003)).toBe(true);
+  });
+
+  it("ignores silence and the room's own background sound", () => {
+    expect(isBlowing(0, 0)).toBe(false);
+    expect(isBlowing(0.004, 0.003)).toBe(false);
+    expect(isBlowing(0.02, 0.015)).toBe(false);
+  });
+
+  it("still hears a clear blow in a noisy room", () => {
+    expect(isBlowing(0.06, 0.04)).toBe(true);
   });
 });

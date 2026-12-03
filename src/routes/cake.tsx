@@ -36,6 +36,31 @@ type MicInput = {
   samples: Float32Array<ArrayBuffer>;
 };
 
+function readLevel(mic: MicInput): number {
+  mic.analyser.getFloatTimeDomainData(mic.samples);
+  let sum = 0;
+  for (const sample of mic.samples) sum += sample * sample;
+  return Math.sqrt(sum / mic.samples.length);
+}
+
+// Listens for half a second and returns the room's typical loudness.
+function measureRoom(mic: MicInput): Promise<number> {
+  return new Promise((resolve) => {
+    const levels: number[] = [];
+    const began = performance.now();
+    const sample = () => {
+      levels.push(readLevel(mic));
+      if (performance.now() - began < 500) {
+        requestAnimationFrame(sample);
+        return;
+      }
+      levels.sort((a, b) => a - b);
+      resolve(levels[Math.floor(levels.length / 2)] ?? 0);
+    };
+    requestAnimationFrame(sample);
+  });
+}
+
 function CakePage() {
   const navigate = useNavigate();
   const [allowed, setAllowed] = useState(false);
@@ -50,6 +75,7 @@ function CakePage() {
   const lastRef = useRef(0);
   const blowMsRef = useRef(0);
   const frameRef = useRef(0);
+  const roomRef = useRef(0);
 
   useEffect(() => {
     if (isUnlocked()) setAllowed(true);
@@ -74,7 +100,9 @@ function CakePage() {
       const analyser = context.createAnalyser();
       analyser.fftSize = 1024;
       context.createMediaStreamSource(stream).connect(analyser);
-      micRef.current = { context, analyser, stream, samples: new Float32Array(analyser.fftSize) };
+      const mic = { context, analyser, stream, samples: new Float32Array(analyser.fftSize) };
+      micRef.current = mic;
+      roomRef.current = await measureRoom(mic);
       setMicState("on");
     } catch {
       setMicState("blocked");
@@ -100,10 +128,7 @@ function CakePage() {
       const mic = micRef.current;
       if (!mic) return;
       const now = performance.now();
-      mic.analyser.getFloatTimeDomainData(mic.samples);
-      let sum = 0;
-      for (const sample of mic.samples) sum += sample * sample;
-      const heard = isBlowing(Math.sqrt(sum / mic.samples.length));
+      const heard = isBlowing(readLevel(mic), roomRef.current);
       if (heard) blowMsRef.current += now - lastRef.current;
       lastRef.current = now;
       setHearing(heard);
