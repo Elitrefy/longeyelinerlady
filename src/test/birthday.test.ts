@@ -43,6 +43,14 @@ describe("hearing a blow", () => {
     expect(isBlowing(0.02, 0.003)).toBe(true);
   });
 
+  it("hears even a soft breath in a quiet room", () => {
+    expect(isBlowing(0.008, 0.003)).toBe(true);
+  });
+
+  it("puts the candle out after a short soft blow during the hold", () => {
+    expect(candleBlownOut(5000, 400)).toBe(true);
+  });
+
   it("ignores silence and the room's own background sound", () => {
     expect(isBlowing(0, 0)).toBe(false);
     expect(isBlowing(0.004, 0.003)).toBe(false);

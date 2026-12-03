@@ -32,13 +32,13 @@ export function unlock(): void {
 }
 
 // A gentle blow is quiet, so the bar sits just above the room's own background
-// sound: a few times louder than the room, never below MIN nor above MAX.
-export const MIN_BLOW_LEVEL = 0.012;
+// sound: a little louder than the room, never below MIN nor above MAX.
+export const MIN_BLOW_LEVEL = 0.006;
 export const MAX_BLOW_LEVEL = 0.05;
-const ROOM_MULTIPLIER = 2.5;
+const ROOM_MULTIPLIER = 1.6;
 
 // How much blowing must be heard during the hold for the candle to go out.
-export const MIN_BLOW_MS = 600;
+export const MIN_BLOW_MS = 300;
 
 /** `level` and `roomLevel` are microphone loudness from 0 to 1. */
 export function isBlowing(level: number, roomLevel: number): boolean {

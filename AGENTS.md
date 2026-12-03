@@ -33,3 +33,5 @@ use the editor.
 - Entry rules (accepted name, candle hold duration, unlock flag) live in `src/lib/birthday.ts`; routes import them. Why: one tested place for the rules.
 - Pages after the name screen check `isUnlocked()` in an effect and redirect to `/`. Why: the gate is client-side session state, not accounts.
 - Never put the accepted name in page titles or meta tags. Why: it would give the answer away.
+- Quiz questions, accepted answers, replies and the farewell text live in `src/lib/quiz.ts`; `/surprise` only renders them and asks `checkAnswer`. Why: one tested place for the quiz rules.
+- Pictures are the user's uploads, stored as `src/assets/*.asset.json` pointers; never generate images for this site. Why: the user rejected AI-generated pictures.

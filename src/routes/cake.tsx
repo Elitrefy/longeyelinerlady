@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Mic } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import wetCat from "@/assets/wet-cat.png.asset.json";
 import { Cake } from "@/components/Cake";
 import { Petals } from "@/components/Petals";
 import { candleBlownOut, HOLD_MS, holdProgress, isBlowing, isUnlocked } from "@/lib/birthday";
@@ -76,6 +77,11 @@ function CakePage() {
   const blowMsRef = useRef(0);
   const frameRef = useRef(0);
   const roomRef = useRef(0);
+
+  // Fetch the cat early so it is ready the moment the candle goes out.
+  useEffect(() => {
+    new Image().src = wetCat.url;
+  }, []);
 
   useEffect(() => {
     if (isUnlocked()) setAllowed(true);
@@ -183,7 +189,19 @@ function CakePage() {
       <div className="relative flex w-full max-w-xl flex-col items-center">
         <div className="min-h-36" aria-live="polite">
           {blown ? (
-            <div className="rise">
+            <div className="rise flex flex-col items-center">
+              <figure className="mb-8 flex items-end justify-center gap-3">
+                <img
+                  src={wetCat.url}
+                  alt="A soaking wet cat staring at you"
+                  width={265}
+                  height={267}
+                  className="size-28 shrink-0 rounded-3xl border border-border object-cover shadow-soft sm:size-32"
+                />
+                <figcaption className="max-w-56 rounded-3xl rounded-bl-md border border-border bg-card px-4 py-3 text-left text-sm font-semibold text-foreground shadow-soft">
+                  You could've gone easy on the flying spit there, but still…
+                </figcaption>
+              </figure>
               <p className="text-sm font-semibold tracking-[0.3em] text-primary uppercase">
                 Congratulations, you did it
               </p>
