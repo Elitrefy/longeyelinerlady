@@ -35,3 +35,4 @@ use the editor.
 - Never put the accepted name in page titles or meta tags. Why: it would give the answer away.
 - Quiz questions, accepted answers, replies and the farewell text live in `src/lib/quiz.ts`; `/surprise` only renders them and asks `checkAnswer`. Why: one tested place for the quiz rules.
 - Pictures are the user's uploads, stored as `src/assets/*.asset.json` pointers; never generate images for this site. Why: the user rejected AI-generated pictures.
+- Sound effects are synthesised with Web Audio in `src/lib/sounds.ts`, played from event handlers only. Why: no audio files, and browsers block sound without a user gesture.

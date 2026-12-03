@@ -6,6 +6,7 @@ import { Petals } from "@/components/Petals";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { isCorrectName, unlock } from "@/lib/birthday";
+import { playCorrect, playWrong } from "@/lib/sounds";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,9 +31,11 @@ function Index() {
     event.preventDefault();
     if (isCorrectName(name)) {
       unlock();
+      playCorrect();
       void navigate({ to: "/cake" });
       return;
     }
+    playWrong();
     setAttempts((n) => n + 1);
   }
 

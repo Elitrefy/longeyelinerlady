@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { RotateCcw } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 
 import yippeeCat from "@/assets/yippee-cat.png.asset.json";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { isUnlocked } from "@/lib/birthday";
 import { checkAnswer, FAREWELL, QUESTIONS } from "@/lib/quiz";
+import { playCorrect, playDrumroll, playFinale, playTap, playWrong } from "@/lib/sounds";
 
 export const Route = createFileRoute("/surprise")({
   head: () => ({
@@ -60,8 +62,10 @@ function SurprisePage() {
       setFeedback("");
       setTyped("");
       setPhase("won");
+      playCorrect();
       return;
     }
+    playWrong();
     setFeedback(verdict.message);
     setAttempts((n) => n + 1);
   }
@@ -72,10 +76,26 @@ function SurprisePage() {
     setAttempts(0);
     if (!upcoming) {
       setPhase("end");
+      playFinale();
       return;
     }
     setStep(step + 1);
-    setPhase(upcoming.buildup ? "buildup" : "ask");
+    if (upcoming.buildup) {
+      setPhase("buildup");
+      playDrumroll();
+    } else {
+      setPhase("ask");
+      playTap();
+    }
+  }
+
+  function replay() {
+    setStep(0);
+    setTyped("");
+    setFeedback("");
+    setAttempts(0);
+    setPhase(QUESTIONS[0]?.buildup ? "buildup" : "ask");
+    playTap();
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -99,7 +119,14 @@ function SurprisePage() {
               {question.buildup.title}
             </h1>
             <p className="mt-5 text-base text-muted-foreground">{question.buildup.body}</p>
-            <Button size="lg" className={BIG_BUTTON} onClick={() => setPhase("ask")}>
+            <Button
+              size="lg"
+              className={BIG_BUTTON}
+              onClick={() => {
+                setPhase("ask");
+                playTap();
+              }}
+            >
               {question.buildup.button}
             </Button>
           </>
@@ -199,6 +226,15 @@ function SurprisePage() {
             <p className="mt-6 font-display text-4xl text-primary sm:text-5xl">
               {FAREWELL.signOff}
             </p>
+            <Button
+              size="lg"
+              variant="outline"
+              className="mt-8 h-13 w-full rounded-full border-primary/30 text-base"
+              onClick={replay}
+            >
+              <RotateCcw className="size-4" aria-hidden="true" />
+              Play again
+            </Button>
           </>
         )}
       </div>

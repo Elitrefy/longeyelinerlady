@@ -6,6 +6,7 @@ import wetCat from "@/assets/wet-cat.png.asset.json";
 import { Cake } from "@/components/Cake";
 import { Petals } from "@/components/Petals";
 import { candleBlownOut, HOLD_MS, holdProgress, isBlowing, isUnlocked } from "@/lib/birthday";
+import { playCandleOut, playTap, playWrong, unlockSounds } from "@/lib/sounds";
 
 export const Route = createFileRoute("/cake")({
   head: () => ({
@@ -97,6 +98,7 @@ function CakePage() {
   }, []);
 
   const turnOnMic = useCallback(async () => {
+    unlockSounds();
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         // Noise suppression would filter out the very sound of blowing.
@@ -124,6 +126,7 @@ function CakePage() {
 
   const start = useCallback(() => {
     if (blown || !micRef.current) return;
+    unlockSounds();
     cancelAnimationFrame(frameRef.current);
     startRef.current = performance.now();
     lastRef.current = startRef.current;
@@ -147,9 +150,11 @@ function CakePage() {
         if (candleBlownOut(held, blowMsRef.current)) {
           setBlown(true);
           closeMic();
+          playCandleOut();
         } else {
           setProgress(0);
           setMissed(true);
+          playWrong();
         }
         return;
       }
@@ -232,6 +237,7 @@ function CakePage() {
             </p>
             <Link
               to="/surprise"
+              onClick={playTap}
               className="mt-6 inline-flex h-13 items-center justify-center rounded-full bg-primary px-9 text-base font-semibold text-primary-foreground shadow-soft transition-transform hover:scale-[1.03]"
             >
               Continue
