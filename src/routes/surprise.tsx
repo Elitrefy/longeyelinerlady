@@ -14,11 +14,11 @@ export const Route = createFileRoute("/surprise")({
   head: () => ({
     meta: [
       { title: "A little quiz" },
-      { name: "description", content: "Five questions stand between you and your gifts." },
+      { name: "description", content: "Four questions stand between you and your gifts." },
       { property: "og:title", content: "A little quiz" },
       {
         property: "og:description",
-        content: "Five questions stand between you and your gifts.",
+        content: "Four questions stand between you and your gifts.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

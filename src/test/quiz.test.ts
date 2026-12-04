@@ -45,33 +45,18 @@ describe("Q3: the gift owed for 2 months", () => {
   });
 });
 
-describe("Q4: favorite Sharma", () => {
-  it("accepts anvesha and anvesha didi", () => {
-    for (const answer of ["anvesha", "Anvesha", "anvesha didi", "Anvesha Didi"]) {
-      expect(checkAnswer(question(3), answer).correct).toBe(true);
-    }
-  });
-
-  it("answers atharv with the 2nd favorite line and asks again", () => {
-    const verdict = checkAnswer(question(3), "Atharv");
-    expect(verdict.correct).toBe(false);
-    expect(verdict.message).toContain(
-      "Oops, I meant 2nd favorite (no way u think i am the best hehe)",
-    );
-  });
-
-  it("asks any other name to try again without that line", () => {
-    const verdict = checkAnswer(question(3), "rahul");
-    expect(verdict.correct).toBe(false);
-    expect(verdict.message).not.toContain("2nd favorite");
+describe("the quiz", () => {
+  it("has four questions and no favorite Sharma one", () => {
+    expect(QUESTIONS).toHaveLength(4);
+    expect(QUESTIONS.some((q) => q.prompt.includes("Sharma"))).toBe(false);
   });
 });
 
-describe("Q5: what do I identify as", () => {
+describe("Q4: what do I identify as", () => {
   it("only accepts the imaginary concept", () => {
-    expect(checkAnswer(question(4), "A normal human being").correct).toBe(false);
+    expect(checkAnswer(question(3), "A normal human being").correct).toBe(false);
     expect(
-      checkAnswer(question(4), "An imaginary concept you can never be sure exists.").correct,
+      checkAnswer(question(3), "An imaginary concept you can never be sure exists.").correct,
     ).toBe(true);
   });
 });

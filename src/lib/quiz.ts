@@ -50,7 +50,7 @@ export const QUESTIONS: Question[] = [
     kind: "text",
     eyebrow: "Now time for the actual gifts",
     prompt:
-      "First gift will be awarded after you answer this riddle: I'm five years old and never getting any older. I hate green peppers, I'd do anything for Chocobi, and Action Kamen is my hero. My dog is a white fluffball called Shiro, and my mum's fist knows my head very well. Who am I?",
+      "First gift will be awarded after you answer this riddle: You've loved me since you were tiny and you never grew out of me. I'm the cartoon you'd still drop everything to watch, the one whose five-year-old troublemaker you relate to a little too much. Which favourite cartoon of yours am I?",
     accepted: ["shinchan"],
     special: [],
     won: giftWon("first"),
@@ -62,19 +62,6 @@ export const QUESTIONS: Question[] = [
     accepted: ["chocolate"],
     special: [],
     won: giftWon("second"),
-  },
-  {
-    kind: "text",
-    eyebrow: "Question 4",
-    prompt: "Enter the name of your favorite 'Sharma' to get the next gift",
-    accepted: ["anvesha", "anvesha didi"],
-    special: [
-      {
-        answer: "atharv",
-        message: "Oops, I meant 2nd favorite (no way u think i am the best hehe). Try again.",
-      },
-    ],
-    won: giftWon("third"),
   },
   {
     kind: "choice",
