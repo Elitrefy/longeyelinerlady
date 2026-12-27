@@ -97,6 +97,15 @@ export function playCandleOut(): void {
   }
 }
 
+/** A little balloon pop, followed by a warm chime. */
+export function playBalloonPop(): void {
+  const ac = audio();
+  if (!ac) return;
+  hiss(ac, 0, 0.14, 0.3, 6000);
+  tone(ac, 160, 0, 0.1, "sine", 0.18, 50);
+  [523.25, 659.25, 783.99].forEach((note, i) => tone(ac, note, 0.2 + i * 0.12, 0.5, "sine", 0.1));
+}
+
 /** A drumroll for the suspense before the last question. */
 export function playDrumroll(): void {
   const ac = audio();

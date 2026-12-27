@@ -1,20 +1,19 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Mic } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import wetCat from "@/assets/wet-cat.png.asset.json";
-import { Cake } from "@/components/Cake";
+import { BalloonReveal, HeartBalloon } from "@/components/HeartBalloon";
 import { Petals } from "@/components/Petals";
 import { candleBlownOut, HOLD_MS, holdProgress, isBlowing, isUnlocked } from "@/lib/birthday";
-import { playCandleOut, playTap, playWrong, unlockSounds } from "@/lib/sounds";
+import { playBalloonPop, playWrong, unlockSounds } from "@/lib/sounds";
 
 export const Route = createFileRoute("/cake")({
   head: () => ({
     meta: [
-      { title: "Make a wish" },
-      { name: "description", content: "One cake, one candle, one wish." },
-      { property: "og:title", content: "Make a wish" },
-      { property: "og:description", content: "One cake, one candle, one wish." },
+      { title: "A little secret" },
+      { name: "description", content: "A heart balloon with a little secret inside." },
+      { property: "og:title", content: "A little secret" },
+      { property: "og:description", content: "A heart balloon with a little secret inside." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -22,14 +21,6 @@ export const Route = createFileRoute("/cake")({
   }),
   component: CakePage,
 });
-
-const CONFETTI = Array.from({ length: 36 }, (_, i) => ({
-  left: `${(i * 37) % 100}%`,
-  delay: `${(i % 9) * 0.18}s`,
-  duration: `${3.2 + (i % 5) * 0.5}s`,
-  tone: i % 3,
-}));
-const TONES = ["bg-primary", "bg-frosting", "bg-flame"] as const;
 
 type MicInput = {
   context: AudioContext;
@@ -78,11 +69,6 @@ function CakePage() {
   const blowMsRef = useRef(0);
   const frameRef = useRef(0);
   const roomRef = useRef(0);
-
-  // Fetch the cat early so it is ready the moment the candle goes out.
-  useEffect(() => {
-    new Image().src = wetCat.url;
-  }, []);
 
   useEffect(() => {
     if (isUnlocked()) setAllowed(true);
@@ -150,7 +136,7 @@ function CakePage() {
         if (candleBlownOut(held, blowMsRef.current)) {
           setBlown(true);
           closeMic();
-          playCandleOut();
+          playBalloonPop();
         } else {
           setProgress(0);
           setMissed(true);
@@ -171,6 +157,10 @@ function CakePage() {
     [closeMic],
   );
 
+  const continueToNext = useCallback(() => {
+    void navigate({ to: "/surprise" });
+  }, [navigate]);
+
   if (!allowed) return <main className="page-bg min-h-screen" />;
 
   const secondsLeft = Math.ceil((HOLD_MS * (1 - progress)) / 1000);
@@ -178,132 +168,81 @@ function CakePage() {
   return (
     <main className="page-bg relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 py-14 text-center">
       <Petals />
-
-      {blown && (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
-          {CONFETTI.map((c, i) => (
-            <span
-              key={i}
-              className={`confetti absolute -top-4 h-3 w-2 rounded-xs ${TONES[c.tone] ?? "bg-primary"}`}
-              style={{ left: c.left, animationDelay: c.delay, animationDuration: c.duration }}
-            />
-          ))}
-        </div>
-      )}
-
       <div className="relative flex w-full max-w-xl flex-col items-center">
-        <div className="min-h-36" aria-live="polite">
-          {blown ? (
-            <div className="rise flex flex-col items-center">
-              <figure className="mb-8 flex items-end justify-center gap-3">
-                <img
-                  src={wetCat.url}
-                  alt="A soaking wet cat staring at you"
-                  width={265}
-                  height={267}
-                  className="size-28 shrink-0 rounded-3xl border border-border object-cover shadow-soft sm:size-32"
-                />
-                <figcaption className="max-w-56 rounded-3xl rounded-bl-md border border-border bg-card px-4 py-3 text-left text-sm font-semibold text-foreground shadow-soft">
-                  You could've gone easy on the flying spit there, but still…
-                </figcaption>
-              </figure>
-              <p className="text-sm font-semibold tracking-[0.3em] text-primary uppercase">
-                Congratulations, you did it
-              </p>
-              <h1 className="mt-3 font-display text-6xl leading-none text-foreground sm:text-8xl">
-                Happy Birthday!
-              </h1>
-            </div>
-          ) : (
-            <div>
-              <p className="text-sm font-semibold tracking-[0.3em] text-primary uppercase">
-                Make a wish
-              </p>
-              <h1 className="mt-3 font-display text-5xl leading-tight text-foreground sm:text-6xl">
-                One candle, just for you
-              </h1>
-            </div>
-          )}
-        </div>
-
-        <div className="mt-2 flex w-full justify-center">
-          <Cake lit={!blown} blowing={hearing} />
-        </div>
-
         {blown ? (
-          <div className="rise mt-8 flex flex-col items-center">
-            <p className="max-w-sm text-base text-muted-foreground">
-              May every wish you just made find its way to you.
-            </p>
-            <Link
-              to="/surprise"
-              onClick={playTap}
-              className="mt-6 inline-flex h-13 items-center justify-center rounded-full bg-primary px-9 text-base font-semibold text-primary-foreground shadow-soft transition-transform hover:scale-[1.03]"
-            >
-              Continue
-            </Link>
-          </div>
+          <BalloonReveal onContinue={continueToNext} />
         ) : (
-          <div className="mt-8 flex flex-col items-center">
-            <p className="max-w-sm text-base text-muted-foreground">
-              Hold this button for 5 seconds and blow air to blow out the candle.
+          <>
+            <p className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+              A little secret
             </p>
-            {micState === "on" ? (
-              <>
-                <button
-                  type="button"
-                  onPointerDown={(e) => {
-                    e.currentTarget.setPointerCapture(e.pointerId);
-                    start();
-                  }}
-                  onPointerUp={stop}
-                  onPointerCancel={stop}
-                  onKeyDown={(e) => {
-                    if ((e.key === " " || e.key === "Enter") && !e.repeat) {
-                      e.preventDefault();
+            <h1 className="mt-3 font-display text-5xl leading-tight text-foreground sm:text-6xl">
+              Something from the heart
+            </h1>
+            <div className="mt-8 flex w-full justify-center">
+              <HeartBalloon progress={progress} blowing={hearing} />
+            </div>
+            <div className="flex flex-col items-center">
+              <p className="max-w-sm text-base text-muted-foreground">
+                Hold this button for 5 seconds and blow air to burst the balloon.
+              </p>
+              {micState === "on" ? (
+                <>
+                  <button
+                    type="button"
+                    onPointerDown={(e) => {
+                      e.currentTarget.setPointerCapture(e.pointerId);
                       start();
-                    }
-                  }}
-                  onKeyUp={(e) => {
-                    if (e.key === " " || e.key === "Enter") stop();
-                  }}
-                  onBlur={stop}
-                  onContextMenu={(e) => e.preventDefault()}
-                  className="relative mt-6 h-16 w-full max-w-xs touch-none overflow-hidden rounded-full border border-primary/30 bg-card text-base font-semibold text-foreground shadow-soft outline-hidden transition-transform select-none focus-visible:ring-3 focus-visible:ring-ring active:scale-[0.98]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-y-0 left-0 bg-primary/35"
-                    style={{ width: `${progress * 100}%` }}
-                  />
-                  <span className="relative">
-                    {holding ? `Keep blowing… ${secondsLeft}` : "Hold & blow"}
-                  </span>
-                </button>
-                <p role="status" className="mt-4 min-h-5 text-sm font-medium text-destructive">
-                  {missed
-                    ? "I couldn't hear you blowing. Hold again and blow towards the screen."
-                    : ""}
-                </p>
-              </>
-            ) : (
-              <>
-                <button
-                  type="button"
-                  onClick={() => void turnOnMic()}
-                  className="mt-6 inline-flex h-16 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-primary text-base font-semibold text-primary-foreground shadow-soft outline-hidden transition-transform hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-ring"
-                >
-                  <Mic className="size-5" aria-hidden="true" />
-                  Turn on microphone
-                </button>
-                <p role="status" className="mt-4 min-h-5 max-w-xs text-sm text-muted-foreground">
-                  {micState === "blocked"
-                    ? "The microphone is blocked. Allow it for this site, then tap again."
-                    : "So I can hear you blow."}
-                </p>
-              </>
-            )}
-          </div>
+                    }}
+                    onPointerUp={stop}
+                    onPointerCancel={stop}
+                    onKeyDown={(e) => {
+                      if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+                        e.preventDefault();
+                        start();
+                      }
+                    }}
+                    onKeyUp={(e) => {
+                      if (e.key === " " || e.key === "Enter") stop();
+                    }}
+                    onBlur={stop}
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="relative mt-6 h-16 w-full max-w-xs touch-none overflow-hidden rounded-full border border-primary/30 bg-card text-base font-semibold text-foreground shadow-soft outline-hidden transition-transform select-none focus-visible:ring-3 focus-visible:ring-ring active:scale-[0.98]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-0 left-0 bg-primary/35"
+                      style={{ width: `${progress * 100}%` }}
+                    />
+                    <span className="relative">
+                      {holding ? `Keep blowing… ${secondsLeft}` : "Hold & blow"}
+                    </span>
+                  </button>
+                  <p role="status" className="mt-4 min-h-5 text-sm font-medium text-destructive">
+                    {missed
+                      ? "I couldn't hear you blowing. Hold again and blow towards the screen."
+                      : ""}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => void turnOnMic()}
+                    className="mt-6 inline-flex h-16 w-full max-w-xs items-center justify-center gap-2 rounded-full bg-primary text-base font-semibold text-primary-foreground shadow-soft outline-hidden transition-transform hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-ring"
+                  >
+                    <Mic className="size-5" aria-hidden="true" />
+                    Turn on microphone
+                  </button>
+                  <p role="status" className="mt-4 min-h-5 max-w-xs text-sm text-muted-foreground">
+                    {micState === "blocked"
+                      ? "The microphone is blocked. Allow it for this site, then tap again."
+                      : "So I can hear you blow."}
+                  </p>
+                </>
+              )}
+            </div>
+          </>
         )}
       </div>
     </main>

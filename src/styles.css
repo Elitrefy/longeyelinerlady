@@ -225,7 +225,25 @@ body {
 .petal { animation: drift linear infinite; opacity: 0; }
 .confetti { animation: fall linear infinite; }
 
+@keyframes balloon-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes balloon-wobble {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes balloon-pop {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(-220px) scale(0.2); opacity: 0; }
+}
+.heart-balloon { transform-origin: 180px 276px; animation: balloon-float 3s ease-in-out infinite; transition: scale 0.2s ease; }
+.heart-balloon-blowing { animation: balloon-wobble 0.18s ease-in-out infinite; }
+.balloon-fragment { position: absolute; left: 50%; top: 45%; width: 8px; height: 15px; border-radius: 60% 20%; background: var(--primary); transform-origin: 0 0; animation: balloon-pop 0.7s ease-out both; }
+
 @media (prefers-reduced-motion: reduce) {
+  .heart-balloon, .heart-balloon-blowing { animation: none; }
+  .balloon-burst { display: none; }
   .rise, .shake, .flame, .flame-blowing, .flame-glow, .petal { animation: none; }
   .petal, .confetti { display: none; }
   .smoke { animation: none; opacity: 0; }
