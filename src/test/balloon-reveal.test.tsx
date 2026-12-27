@@ -22,10 +22,10 @@ describe("balloon reveal", () => {
     for (let i = 0; i < seconds; i++) act(() => vi.advanceTimersByTime(1000));
   }
 
-  it("automatically goes to the next page after seven seconds, not before", () => {
+  it("automatically goes to the next page after fifteen seconds, not before", () => {
     const next = vi.fn();
     render(<BalloonReveal onContinue={next} />);
-    advance(6);
+    advance(14);
     expect(next).not.toHaveBeenCalled();
     advance(1);
     expect(next).toHaveBeenCalledTimes(1);
@@ -39,7 +39,7 @@ describe("balloon reveal", () => {
     advance(10);
     expect(next).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Resume countdown" }));
-    advance(5);
+    advance(13);
     expect(next).toHaveBeenCalledTimes(1);
   });
 
@@ -53,7 +53,7 @@ describe("balloon reveal", () => {
     advance(10);
     expect(next).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Resume countdown" }));
-    advance(7);
+    advance(15);
     expect(next).toHaveBeenCalledTimes(1);
   });
 });

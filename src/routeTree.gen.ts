@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BeforeWeBeginRouteImport } from './routes/before-we-begin'
 import { Route as CakeRouteImport } from './routes/cake'
 import { Route as SurpriseRouteImport } from './routes/surprise'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BeforeWeBeginRoute = BeforeWeBeginRouteImport.update({
+  id: '/before-we-begin',
+  path: '/before-we-begin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CakeRoute = CakeRouteImport.update({
@@ -31,30 +37,34 @@ const SurpriseRoute = SurpriseRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/before-we-begin': typeof BeforeWeBeginRoute
   '/cake': typeof CakeRoute
   '/surprise': typeof SurpriseRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/before-we-begin': typeof BeforeWeBeginRoute
   '/cake': typeof CakeRoute
   '/surprise': typeof SurpriseRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/before-we-begin': typeof BeforeWeBeginRoute
   '/cake': typeof CakeRoute
   '/surprise': typeof SurpriseRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cake' | '/surprise'
+  fullPaths: '/' | '/before-we-begin' | '/cake' | '/surprise'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cake' | '/surprise'
-  id: '__root__' | '/' | '/cake' | '/surprise'
+  to: '/' | '/before-we-begin' | '/cake' | '/surprise'
+  id: '__root__' | '/' | '/before-we-begin' | '/cake' | '/surprise'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BeforeWeBeginRoute: typeof BeforeWeBeginRoute
   CakeRoute: typeof CakeRoute
   SurpriseRoute: typeof SurpriseRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/before-we-begin': {
+      id: '/before-we-begin'
+      path: '/before-we-begin'
+      fullPath: '/before-we-begin'
+      preLoaderRoute: typeof BeforeWeBeginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cake': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BeforeWeBeginRoute: BeforeWeBeginRoute,
   CakeRoute: CakeRoute,
   SurpriseRoute: SurpriseRoute,
 }

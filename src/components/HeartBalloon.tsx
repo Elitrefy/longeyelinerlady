@@ -49,7 +49,7 @@ export function HeartBalloon({ progress, blowing }: { progress: number; blowing:
 
 export function BalloonReveal({ onContinue }: { onContinue: () => void }) {
   const [playing, setPlaying] = useState(false);
-  const [remaining, setRemaining] = useState(7);
+  const [remaining, setRemaining] = useState(15);
 
   useEffect(() => {
     setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
