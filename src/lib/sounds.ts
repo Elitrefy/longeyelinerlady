@@ -114,6 +114,16 @@ export function playDrumroll(): void {
   hiss(ac, 1.25, 0.6, 0.3, 6000);
 }
 
+/** A cartoon whoosh and boing for changing presentation slides. */
+export function playSlideWhoosh(variant = 0): void {
+  const ac = audio();
+  if (!ac) return;
+  const rising = variant % 2 === 0;
+  hiss(ac, 0, 0.24, 0.08, 5000);
+  tone(ac, rising ? 180 : 620, 0, 0.3, "sine", 0.09, rising ? 620 : 180);
+  tone(ac, 420 + variant * 70, 0.2, 0.18, "triangle", 0.06, rising ? 880 : 240);
+}
+
 /** A soft click for moving on. */
 export function playTap(): void {
   const ac = audio();

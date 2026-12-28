@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BeforeWeBeginRouteImport } from './routes/before-we-begin'
 import { Route as CakeRouteImport } from './routes/cake'
 import { Route as SurpriseRouteImport } from './routes/surprise'
+import { Route as TheEndRouteImport } from './routes/the-end'
 import { Route as TheRideRouteImport } from './routes/the-ride'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const SurpriseRoute = SurpriseRouteImport.update({
   path: '/surprise',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TheEndRoute = TheEndRouteImport.update({
+  id: '/the-end',
+  path: '/the-end',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TheRideRoute = TheRideRouteImport.update({
   id: '/the-ride',
   path: '/the-ride',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/before-we-begin': typeof BeforeWeBeginRoute
   '/cake': typeof CakeRoute
   '/surprise': typeof SurpriseRoute
+  '/the-end': typeof TheEndRoute
   '/the-ride': typeof TheRideRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/before-we-begin': typeof BeforeWeBeginRoute
   '/cake': typeof CakeRoute
   '/surprise': typeof SurpriseRoute
+  '/the-end': typeof TheEndRoute
   '/the-ride': typeof TheRideRoute
 }
 export interface FileRoutesById {
@@ -61,15 +69,24 @@ export interface FileRoutesById {
   '/before-we-begin': typeof BeforeWeBeginRoute
   '/cake': typeof CakeRoute
   '/surprise': typeof SurpriseRoute
+  '/the-end': typeof TheEndRoute
   '/the-ride': typeof TheRideRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/before-we-begin' | '/cake' | '/surprise' | '/the-ride'
+  fullPaths:
+    '/' | '/before-we-begin' | '/cake' | '/surprise' | '/the-end' | '/the-ride'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/before-we-begin' | '/cake' | '/surprise' | '/the-ride'
+  to:
+    '/' | '/before-we-begin' | '/cake' | '/surprise' | '/the-end' | '/the-ride'
   id:
-    '__root__' | '/' | '/before-we-begin' | '/cake' | '/surprise' | '/the-ride'
+    | '__root__'
+    | '/'
+    | '/before-we-begin'
+    | '/cake'
+    | '/surprise'
+    | '/the-end'
+    | '/the-ride'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   BeforeWeBeginRoute: typeof BeforeWeBeginRoute
   CakeRoute: typeof CakeRoute
   SurpriseRoute: typeof SurpriseRoute
+  TheEndRoute: typeof TheEndRoute
   TheRideRoute: typeof TheRideRoute
 }
 
@@ -110,6 +128,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SurpriseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/the-end': {
+      id: '/the-end'
+      path: '/the-end'
+      fullPath: '/the-end'
+      preLoaderRoute: typeof TheEndRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/the-ride': {
       id: '/the-ride'
       path: '/the-ride'
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   BeforeWeBeginRoute: BeforeWeBeginRoute,
   CakeRoute: CakeRoute,
   SurpriseRoute: SurpriseRoute,
+  TheEndRoute: TheEndRoute,
   TheRideRoute: TheRideRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,7 +1,5 @@
 # Roadmap
-- [x] Extend the balloon reveal to fifteen seconds
-- [x] Add the multilingual hear-me-out page with a dodging No button
-- [x] Add the reassurance page and final button
-- [x] Test the countdown, navigation, and phone layout
-- [x] Confirm the final button destination with the user
-- [x] Connect the final button to an empty pink page 5
+- [ ] Align the hear-me-out choices and language lines
+- [ ] Build the four-slide reasons presentation with the uploaded reactions
+- [ ] Add playful transitions, sounds, and an empty page 6
+- [ ] Test the full presentation on desktop and phone-sized screens

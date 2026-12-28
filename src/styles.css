@@ -248,3 +248,38 @@ body {
   .petal, .confetti { display: none; }
   .smoke { animation: none; opacity: 0; }
 }
+
+@keyframes reason-slide-pop {
+  from { opacity: 0; transform: translateY(45%) rotate(-5deg) scale(0.88); }
+  70% { opacity: 1; transform: translateY(-3%) rotate(1deg) scale(1.02); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reason-slide-left {
+  from { opacity: 0; transform: translateX(-90%) rotate(-7deg); }
+  70% { opacity: 1; transform: translateX(3%) rotate(1deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reason-slide-right {
+  from { opacity: 0; transform: translateX(90%) rotate(7deg); }
+  70% { opacity: 1; transform: translateX(-3%) rotate(-1deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reason-slide-wobble {
+  from { opacity: 0; transform: translateY(70%) rotate(8deg) scale(0.9); }
+  60% { opacity: 1; transform: translateY(-4%) rotate(-3deg) scale(1.03); }
+  80% { transform: translateY(2%) rotate(1deg) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+.reason-slide {
+  animation-duration: 0.65s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+}
+.reason-slide-0 { animation-name: reason-slide-pop; }
+.reason-slide-1 { animation-name: reason-slide-left; }
+.reason-slide-2 { animation-name: reason-slide-right; }
+.reason-slide-3 { animation-name: reason-slide-wobble; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reason-slide { animation: none; }
+}

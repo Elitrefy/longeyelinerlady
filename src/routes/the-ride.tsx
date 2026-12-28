@@ -1,15 +1,17 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import { ReasonsDeck } from "@/components/ReasonsDeck";
 import { isUnlocked } from "@/lib/birthday";
+import { playTap } from "@/lib/sounds";
 
 export const Route = createFileRoute("/the-ride")({
   head: () => ({
     meta: [
-      { title: "The next chapter" },
-      { name: "description", content: "A little space for the next part of our story." },
-      { property: "og:title", content: "The next chapter" },
-      { property: "og:description", content: "A little space for the next part of our story." },
+      { title: "A very serious presentation" },
+      { name: "description", content: "Four extremely convincing reasons, presented with absolutely no bias." },
+      { property: "og:title", content: "A very serious presentation" },
+      { property: "og:description", content: "Four extremely convincing reasons, presented with absolutely no bias." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -27,5 +29,14 @@ function TheRidePage() {
     else void navigate({ to: "/", replace: true });
   }, [navigate]);
 
-  return <main aria-label={allowed ? "Next chapter" : undefined} className="page-bg min-h-screen" />;
+  if (!allowed) return <main className="page-bg min-h-screen" />;
+
+  return (
+    <ReasonsDeck
+      onEnd={() => {
+        playTap();
+        void navigate({ to: "/the-end" });
+      }}
+    />
+  );
 }
