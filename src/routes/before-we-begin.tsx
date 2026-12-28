@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { Petals } from "@/components/Petals";
@@ -24,7 +24,6 @@ export const Route = createFileRoute("/before-we-begin")({
 function BeforeWeBeginPage() {
   const navigate = useNavigate();
   const [allowed, setAllowed] = useState(false);
-  const [continued, setContinued] = useState(false);
 
   useEffect(() => {
     if (isUnlocked()) setAllowed(true);
@@ -57,8 +56,9 @@ function BeforeWeBeginPage() {
           </li>
         </ol>
         <div className="mt-10 text-center">
-          <Button type="button" onClick={() => { playTap(); setContinued(true); }} className="h-14 max-w-full rounded-full px-8 text-base shadow-soft">lets get this ride started</Button>
-          <p role="status" className="mt-4 min-h-5 text-sm text-muted-foreground">{continued ? "To be continued…" : ""}</p>
+          <Button asChild className="h-14 max-w-full rounded-full px-8 text-base shadow-soft">
+            <Link to="/the-ride" onClick={playTap}>lets get this ride started</Link>
+          </Button>
         </div>
       </section>
     </main>
